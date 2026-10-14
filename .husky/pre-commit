@@ -1,0 +1,8 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# ThallTuner.Maui wymaga zainstalowanego Android SDK do zaladowania workspace,
+# wiec na razie pomijamy go w formatowaniu (patrz roadmap Faza 0.4).
+dotnet format --verify-no-changes ThallTuner.Core/ThallTuner.Core.csproj || exit 1
+dotnet format --verify-no-changes ThallTuner.Data/ThallTuner.Data.csproj || exit 1
+dotnet format --verify-no-changes ThallTuner.Tests/ThallTuner.Tests.csproj || exit 1
