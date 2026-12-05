@@ -29,3 +29,8 @@ indent_size = 2
 charset = utf-8
 trim_trailing_whitespace = true
 insert_final_newline = true
+
+[ThallTuner.Tests/**.cs]
+# Nazwy testów z podkreślnikami (Metoda_Scenariusz_OczekiwanyWynik) to
+# standardowa konwencja xUnit, nie błąd nazewnictwa publicznego API.
+dotnet_diagnostic.CA1707.severity = none
