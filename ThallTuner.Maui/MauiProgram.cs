@@ -1,4 +1,9 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using System.Diagnostics;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using ThallTuner.Core.Abstractions;
+using ThallTuner.Data;
+using ThallTuner.Data.Repositories;
 
 namespace ThallTuner.Maui;
 
@@ -19,6 +24,21 @@ public static class MauiProgram
         builder.Logging.AddDebug();
 #endif
 
-        return builder.Build();
+        builder.Services.AddSingleton(_ =>
+        {
+            var dbPath = Path.Combine(FileSystem.AppDataDirectory, "thalltuner.db3");
+            return new TunerDatabase(dbPath);
+        });
+        builder.Services.AddSingleton<IPresetRepository, SqlitePresetRepository>();
+        builder.Services.AddSingleton<ISettingsRepository, SqliteSettingsRepository>();
+
+        var app = builder.Build();
+
+        var database = app.Services.GetRequiredService<TunerDatabase>();
+        Task.Run(database.InitializeAsync).GetAwaiter().GetResult();
+
+        Debug.WriteLine($"TunerDatabase initialized at {database.Connection.DatabasePath}");
+
+        return app;
     }
 }
