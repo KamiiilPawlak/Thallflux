@@ -6,9 +6,19 @@
     xmlns:local="clr-namespace:ThallTuner.Maui"
     Title="ThallTuner.Maui">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent
+            x:Name="TunerTab"
+            Title="Tuner"
+            Route="Tuner" />
+        <ShellContent
+            x:Name="PresetsTab"
+            Title="Presets"
+            Route="Presets" />
+        <ShellContent
+            x:Name="SettingsTab"
+            Title="Settings"
+            Route="Settings" />
+    </TabBar>
 
 </Shell>

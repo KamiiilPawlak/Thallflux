@@ -46,6 +46,8 @@ public static class MauiProgram
         builder.Services.AddTransient<PresetsPage>();
         builder.Services.AddTransient<SettingsPage>();
 
+        builder.Services.AddTransient<AppShell>();
+
         var app = builder.Build();
 
         var database = app.Services.GetRequiredService<TunerDatabase>();
