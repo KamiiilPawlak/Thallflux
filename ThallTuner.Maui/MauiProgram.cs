@@ -7,6 +7,7 @@ using ThallTuner.Data;
 using ThallTuner.Data.Repositories;
 using ThallTuner.Maui.Services;
 using ThallTuner.Maui.ViewModels;
+using ThallTuner.Maui.Views;
 
 namespace ThallTuner.Maui;
 
@@ -40,6 +41,10 @@ public static class MauiProgram
         builder.Services.AddTransient<TunerViewModel>();
         builder.Services.AddTransient<PresetsViewModel>();
         builder.Services.AddTransient<SettingsViewModel>();
+
+        builder.Services.AddTransient<TunerPage>();
+        builder.Services.AddTransient<PresetsPage>();
+        builder.Services.AddTransient<SettingsPage>();
 
         var app = builder.Build();
 
